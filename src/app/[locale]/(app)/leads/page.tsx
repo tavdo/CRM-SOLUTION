@@ -60,7 +60,7 @@ export default async function LeadsPage({
       <div className="rise">
         <div>
           <span className="kicker">
-            {isKa ? "OMNICHANNEL · ლიდების მართვა" : "OMNICHANNEL · LEADS INBOX"}
+            {isKa ? "ლიდების ინბოქსი" : "LEADS INBOX"}
           </span>
           <h1 className="page-title" style={{ marginTop: 4 }}>
             {isKa ? "შემომავალი ლიდები" : "Incoming Leads Inbox"}

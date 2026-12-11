@@ -99,7 +99,9 @@ export default async function InvoiceDetailPage({
               {statusT.has(invoice.status) ? statusT(invoice.status) : invoice.status}
             </Badge>
             {invoice.rsGeWaybillRef ? (
-              <Badge>RS.ge: {invoice.rsGeWaybillRef}</Badge>
+              <Badge>
+                {isKa ? "შიდა RS.ge მითითება" : "Internal RS.ge ref"}: {invoice.rsGeWaybillRef}
+              </Badge>
             ) : null}
           </div>
         </div>

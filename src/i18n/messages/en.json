@@ -71,10 +71,28 @@
   },
   "onboarding": {
     "title": "Welcome to your workspace",
-    "body": "Add a client, agree the scope and create a construction project.",
+    "body": "Finish these steps to run the first sales loop: company details, a customer, a deal, and a follow-up task. Inviting a teammate is optional.",
     "ctaCustomers": "Add a client",
     "ctaInvite": "Invite a teammate",
-    "ctaPipeline": "Open visits & offers"
+    "ctaPipeline": "Open visits & offers",
+    "completeCount": "complete",
+    "optional": "Optional",
+    "start": "Start",
+    "review": "Review",
+    "steps": {
+      "company": "Company details",
+      "customer": "First customer",
+      "deal": "First deal",
+      "task": "Follow-up task",
+      "invite": "Invite a teammate"
+    },
+    "hints": {
+      "company": "Save tax ID, address, or IBANs in Settings. Empty IBANs are not connected bank accounts.",
+      "customer": "Add a company or person you sell to. VAT payer is off until you set it.",
+      "deal": "Open a pipeline deal for that customer.",
+      "task": "Create a follow-up so the next action is visible.",
+      "invite": "Managers and employees can share the same workspace after you invite them."
+    }
   },
   "dashboard": {
     "title": "Dashboard",

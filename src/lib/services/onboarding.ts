@@ -8,6 +8,9 @@ import { AppError } from "../errors";
 import { createSession, setActiveWorkspace } from "../auth/session";
 import { isDatabaseRegistrationEnabled, requirePreviewEmail } from "../release-access";
 import { isBlockedDemoAccount } from "../auth/demo";
+import { can } from "../permissions";
+import { buildOnboardingSteps } from "../onboarding-progress";
+import type { Role } from "@prisma/client";
 
 export async function registerCompany(input: {
   companyName: string;
@@ -215,4 +218,43 @@ export async function resetPassword(token: string, newPassword: string) {
     });
     await tx.session.deleteMany({ where: { userId: record.userId } });
   });
+}
+
+export async function getOnboardingProgress(ctx: {
+  user: { id: string };
+  company: {
+    id: string;
+    taxId: string | null;
+    address: string | null;
+    phone: string | null;
+    bogIban: string | null;
+    tbcIban: string | null;
+  };
+  role: Role;
+}) {
+  const companyId = ctx.company.id;
+  const [customerCount, dealCount, taskCount, extraMemberCount] = await Promise.all([
+    prisma.customer.count({ where: { companyId, archivedAt: null } }),
+    prisma.deal.count({ where: { companyId, archivedAt: null } }),
+    prisma.task.count({ where: { companyId } }),
+    prisma.membership.count({
+      where: { companyId, userId: { not: ctx.user.id } },
+    }),
+  ]);
+  const hasCompanyDetails = Boolean(
+    ctx.company.taxId ||
+      ctx.company.address ||
+      ctx.company.phone ||
+      ctx.company.bogIban ||
+      ctx.company.tbcIban,
+  );
+  const steps = buildOnboardingSteps({
+    hasCompanyDetails,
+    customerCount,
+    dealCount,
+    taskCount,
+    extraMemberCount,
+    canInvite: can(ctx.role, "company.members"),
+  });
+  return { steps, customerCount, dealCount, taskCount, extraMemberCount };
 }

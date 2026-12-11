@@ -47,7 +47,7 @@ export default async function NewCustomerPage({
             <Input id="taxId" name="taxId" placeholder="405123456" maxLength={11} />
           </Field>
           <Field label={isKa ? "საბანკო ანგარიში (BOG / TBC IBAN)" : "Bank IBAN (GE..BG.. / GE..TB..)"} htmlFor="bankIban">
-            <Input id="bankIban" name="bankIban" placeholder="GE29BG0000000101904917" />
+            <Input id="bankIban" name="bankIban" placeholder={isKa ? "ფორმატი: GE…" : "Format: GE…"} />
           </Field>
           <Field label={t("email")} htmlFor="email">
             <Input id="email" name="email" type="email" />

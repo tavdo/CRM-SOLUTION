@@ -20,4 +20,13 @@ describe("permissions matrix", () => {
     expect(canAccessOwnedRecord("EMPLOYEE", "u2", "u1")).toBe(false);
     expect(canAccessOwnedRecord("MANAGER", "u2", "u1")).toBe(true);
   });
+
+  it("keeps automation config and workspace export on admins only", () => {
+    expect(can("ADMIN", "company.automations")).toBe(true);
+    expect(can("ADMIN", "company.export")).toBe(true);
+    expect(can("MANAGER", "company.automations")).toBe(false);
+    expect(can("MANAGER", "company.export")).toBe(false);
+    expect(can("EMPLOYEE", "company.automations")).toBe(false);
+    expect(can("EMPLOYEE", "company.export")).toBe(false);
+  });
 });

@@ -96,7 +96,7 @@ export default async function CustomerDetailPage({
             </Field>
           </div>
           <Field label="Bank IBAN (GE..BG.. / GE..TB..)" htmlFor="bankIban">
-            <Input id="bankIban" name="bankIban" defaultValue={customer.bankIban ?? ""} placeholder="GE29BG0000000101904917" />
+            <Input id="bankIban" name="bankIban" defaultValue={customer.bankIban ?? ""} placeholder={locale === "ka" ? "ფორმატი: GE…" : "Format: GE…"} />
           </Field>
           <div style={{ display: "grid", gap: "0.85rem", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 200px), 1fr))" }}>
             <Field label={t("email")} htmlFor="email">
