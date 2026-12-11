@@ -36,6 +36,44 @@ export async function listConversations(ctx: WorkspaceContext, filters: { channe
   const result = rows.map(row => ({ ...row, readCursors: undefined, unreadCount: unread.get(row.id) || 0 }));
   return filters.unread === "true" ? result.filter(row => row.unreadCount > 0) : result;
 }
+export async function listContactTimeline(
+  ctx: WorkspaceContext,
+  filter: { contactId?: string; customerId?: string; leadId?: string },
+) {
+  if (process.env.INBOX_ENABLED === "false") return [];
+  requireInbox(ctx);
+  const conversations = await prisma.inboxConversation.findMany({
+    where: {
+      AND: [
+        inboxScope(ctx),
+        {
+          ...(filter.contactId ? { contactId: filter.contactId } : {}),
+          ...(filter.leadId ? { leadId: filter.leadId } : {}),
+          ...(filter.customerId
+            ? { contact: { customerId: filter.customerId, companyId: ctx.company.id } }
+            : {}),
+        },
+      ],
+    },
+    select: { id: true },
+    take: 50,
+  });
+  if (conversations.length === 0) return [];
+  return prisma.inboxMessage.findMany({
+    where: {
+      companyId: ctx.company.id,
+      conversationId: { in: conversations.map((row) => row.id) },
+      status: { not: "DRAFT" },
+    },
+    include: {
+      conversation: { select: { id: true, channel: { select: { name: true, type: true } } } },
+      attachments: { select: { id: true, name: true, status: true } },
+    },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: 100,
+  });
+}
+
 export async function conversationAccess(ctx: WorkspaceContext, id: string) {
   const record = await prisma.inboxConversation.findFirst({ where: { AND: [inboxScope(ctx), { id }] }, include: { channel: true } });
   if (!record) throw new AppError("Conversation not found", "NOT_FOUND", 404);

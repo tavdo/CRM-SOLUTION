@@ -51,7 +51,7 @@ export default async function CustomerDetailPage({
     ]),
   );
 
-  if (tab === "messages" && ctx.role !== "EMPLOYEE") return <div className="construction-stack"><h1 className="page-title">{customer.name}</h1><section className="surface construction-panel"><nav className="construction-tabs"><Link href={`/${locale}/customers/${id}`}>{locale === "ka" ? "დეტალები" : "Details"}</Link><Link className="active" href={`/${locale}/customers/${id}?tab=messages`}>{locale === "ka" ? "შეტყობინებები" : "Messages"}</Link></nav><ContactTimeline ctx={ctx} locale={locale} customerId={id} /></section></div>;
+  if (tab === "messages" && ctx.role !== "EMPLOYEE") return <div className="construction-stack"><h1 className="page-title">{customer.name}</h1><section className="surface construction-panel"><nav className="construction-tabs"><Link href={`/${locale}/customers/${id}`}>{locale === "ka" ? "დეტალები" : "Details"}</Link><Link className="active" href={`/${locale}/customers/${id}?tab=messages`}>{locale === "ka" ? "შეტყობინებები" : "Messages"}</Link></nav><ContactTimeline locale={locale} customerId={id} /></section></div>;
 
   return (
     <div style={{ display: "grid", gap: "1rem" }}>
